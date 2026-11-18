@@ -42,18 +42,13 @@ h1 {
     margin: 0;
     font-size: 44px;
     line-height: 1;
-    font-weight: 650;
+    font-weight: 300;
     letter-spacing: -2px;
     text-transform: lowercase;
 }
 
-.subtitle {
-    margin: 10px 0 34px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+header {
+    margin-bottom: 34px;
 }
 
 .day {

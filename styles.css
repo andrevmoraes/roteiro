@@ -61,8 +61,9 @@ header {
     position: relative;
     z-index: 3;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 8px;
     margin: 0 0 12px -82px;
     padding: 10px 14px;
     background: rgba(0, 120, 215, 0.14);
@@ -73,6 +74,7 @@ header {
     font-weight: 400;
     letter-spacing: -0.35px;
     text-transform: lowercase;
+    text-align: right;
 }
 
 .day-heading .date {
@@ -80,6 +82,12 @@ header {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
+    text-align: right;
+}
+
+.day-heading .date::before {
+    content: "·";
+    margin-right: 8px;
 }
 
 .schedule {
@@ -102,8 +110,9 @@ header {
 
 .hour span {
     display: block;
-    width: 40px;
-    text-align: right;
+    width: 44px;
+    padding-left: 2px;
+    text-align: left;
     transform: translateY(-46%);
     line-height: 1;
 }
@@ -184,11 +193,11 @@ header {
 
 @media (max-width: 520px) {
     .app {
-        padding: 30px 12px 48px;
+        padding: 30px 8px 48px;
     }
 
     .app::before {
-        left: 112px;
+        left: 48px;
         top: 108px;
     }
 
@@ -207,10 +216,13 @@ header {
     .day-heading {
         margin-left: -52px;
         font-size: 18px;
+        justify-content: flex-end;
+        gap: 8px;
+        text-align: right;
     }
 
-    .hour::after {
-        left: 48px;
+    .day-heading .date {
+        text-align: right;
     }
 
     .event {

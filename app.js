@@ -48,6 +48,21 @@ function createHourMark(hour) {
     return mark;
 }
 
+function formatEventLabel(label) {
+    if (!label.startsWith("Viagem")) {
+        return label;
+    }
+
+    const separator = label.indexOf(" · ");
+    if (separator === -1) {
+        return label;
+    }
+
+    const description = label.slice(0, separator);
+    const route = label.slice(separator + 3);
+    return `<span class="event-label-main">${description}</span><span class="event-label-route">${route}</span>`;
+}
+
 function createEvent(event) {
     const card = document.createElement("article");
     card.className = "event";
@@ -77,7 +92,7 @@ function createEvent(event) {
         card.style.height = `${height}px`;
         card.innerHTML = `
             <strong>${event.start}–${event.end}</strong>
-            ${event.label}
+            ${formatEventLabel(event.label)}
         `;
 
         if (event.interruptions?.length) {
@@ -100,7 +115,7 @@ function createEvent(event) {
     } else {
         card.innerHTML = `
             <strong>${event.start}</strong>
-            ${event.label}
+            ${formatEventLabel(event.label)}
         `;
     }
 

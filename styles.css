@@ -153,6 +153,15 @@ header {
     text-transform: uppercase;
 }
 
+.event-label-main,
+.event-label-route {
+    display: block;
+}
+
+.event-label-route {
+    margin-top: 2px;
+}
+
 .event.has-interruption {
     padding: 8px 12px 0;
 }

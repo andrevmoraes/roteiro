@@ -143,6 +143,15 @@ header {
     line-height: 1.25;
 }
 
+.event.gap-after {
+    border-bottom: 2px solid var(--page);
+}
+
+.event.travel {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
 .event strong {
     display: block;
     margin-bottom: 2px;
@@ -158,8 +167,21 @@ header {
     display: block;
 }
 
+.event.travel .event-label-main,
+.event.travel .event-label-route {
+    line-height: 1.1;
+}
+
+.event.travel strong {
+    margin-bottom: 1px;
+}
+
 .event-label-route {
     margin-top: 2px;
+}
+
+.event.travel .event-label-route {
+    margin-top: 1px;
 }
 
 .event.has-interruption {

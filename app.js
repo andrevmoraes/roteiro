@@ -63,9 +63,17 @@ function formatEventLabel(label) {
     return `<span class="event-label-main">${description}</span><span class="event-label-route">${route}</span>`;
 }
 
-function createEvent(event) {
+function createEvent(event, hasGapAfter = false) {
     const card = document.createElement("article");
     card.className = "event";
+
+    if (hasGapAfter) {
+        card.classList.add("gap-after");
+    }
+
+    if (event.label.startsWith("Viagem")) {
+        card.classList.add("travel");
+    }
 
     if (event.night) {
         card.classList.add("night");
@@ -134,8 +142,10 @@ function createSchedule(day) {
         schedule.appendChild(createHourMark(hour));
     }
 
-    day.events.forEach((event) => {
-        schedule.appendChild(createEvent(event));
+    day.events.forEach((event, index) => {
+        const nextEvent = day.events[index + 1];
+        const hasGapAfter = event.end && nextEvent?.start === event.end;
+        schedule.appendChild(createEvent(event, hasGapAfter));
     });
 
     return schedule;

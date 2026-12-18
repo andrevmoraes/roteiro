@@ -15,6 +15,17 @@
         <div id="timeline"></div>
     </main>
 
+    <dialog class="bus-dialog" aria-labelledby="bus-dialog-title">
+        <div class="bus-dialog-content">
+            <button class="bus-dialog-close" type="button" aria-label="Fechar opções de ônibus">×</button>
+            <p class="bus-dialog-eyebrow"></p>
+            <h2 id="bus-dialog-title">Outros horários</h2>
+            <p class="bus-dialog-route"></p>
+            <div class="bus-options-list" role="list" aria-label="Horários de ônibus disponíveis"></div>
+            <p class="bus-dialog-note">Escolha o horário que combina melhor com o seu roteiro.</p>
+        </div>
+    </dialog>
+
     <script src="./data.js"></script>
     <script src="./app.js"></script>
 </body>

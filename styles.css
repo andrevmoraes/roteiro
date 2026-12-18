@@ -222,6 +222,189 @@ header {
     border-left-color: #777;
 }
 
+.event.has-alternatives {
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.event.has-alternatives:hover {
+    background: #171d22;
+    border-left-color: #76b9ef;
+    transform: translateX(2px);
+}
+
+.event.has-alternatives:focus-visible {
+    outline: 2px solid #76b9ef;
+    outline-offset: 3px;
+}
+
+.bus-dialog {
+    position: fixed;
+    width: min(440px, calc(100% - 32px));
+    max-width: none;
+    max-height: min(90vh, 720px);
+    padding: 0;
+    overflow: auto;
+    color: var(--ink);
+    background: #101418;
+    border: 1px solid rgba(118, 185, 239, 0.28);
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 50px rgba(0, 120, 215, 0.1);
+}
+
+.bus-dialog[open] {
+    animation: dialog-enter 180ms ease-out;
+}
+
+.bus-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.68);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+}
+
+.bus-dialog-content {
+    position: relative;
+    padding: 32px;
+}
+
+.bus-dialog-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    padding: 0 0 3px;
+    color: #b7c1ca;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    font: inherit;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.bus-dialog-close:hover {
+    color: #fff;
+    background: rgba(118, 185, 239, 0.18);
+}
+
+.bus-dialog-close:focus-visible {
+    outline: 2px solid #76b9ef;
+    outline-offset: 3px;
+}
+
+.bus-dialog-eyebrow {
+    margin: 0 0 9px;
+    color: #76b9ef;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.bus-dialog h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.bus-dialog-route {
+    margin: 9px 0 24px;
+    color: #aab4bd;
+    font-size: 14px;
+}
+
+.bus-dialog-route span {
+    margin: 0 6px;
+    color: #76b9ef;
+}
+
+.bus-options-list {
+    display: grid;
+    gap: 9px;
+    max-height: min(56vh, 440px);
+    padding-right: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: rgba(118, 185, 239, 0.45) transparent;
+    scrollbar-width: thin;
+}
+
+.bus-options-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.bus-options-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.bus-options-list::-webkit-scrollbar-thumb {
+    background: rgba(118, 185, 239, 0.45);
+    border-radius: 999px;
+}
+
+.bus-option {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 10px 14px;
+    background: linear-gradient(110deg, rgba(118, 185, 239, 0.09), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 12px;
+}
+
+.bus-option-number {
+    color: #6d8496;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.bus-option-times {
+    color: #f5f8fa;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+}
+
+.bus-option-company {
+    padding: 6px 9px;
+    color: #a9d8ff;
+    background: rgba(0, 120, 215, 0.16);
+    border: 1px solid rgba(118, 185, 239, 0.14);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.bus-dialog-note {
+    margin: 20px 0 0;
+    color: #7f8b95;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@keyframes dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 @media (max-width: 520px) {
     .app {
         padding: 30px 4px 48px;
@@ -263,5 +446,28 @@ header {
     .event {
         left: 58px;
         font-size: 14px;
+    }
+
+    .bus-dialog-content {
+        padding: 28px 20px 22px;
+    }
+
+    .bus-dialog h2 {
+        font-size: 27px;
+    }
+
+    .bus-option {
+        grid-template-columns: 25px 1fr auto;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .bus-option-times {
+        font-size: 14px;
+    }
+
+    .bus-option-company {
+        padding: 5px 7px;
+        font-size: 10px;
     }
 }
